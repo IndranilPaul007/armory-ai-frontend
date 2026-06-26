@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background-color: #114C5A; /* Nocturnal Expedition */
+  color: #F1F6F4;          /* Arctic Powder */
+  overflow-x: hidden;
+}

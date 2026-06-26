@@ -25,7 +25,6 @@ const coreFeatures = [
 ];
 
 export default function Features() {
-  // Context Lock State: Persists seamlessly between mobile accordion and desktop bento grid
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
@@ -38,9 +37,6 @@ export default function Features() {
         <p className="text-3xl md:text-4xl font-bold text-arctic tracking-tight">Platform Capabilities</p>
       </div>
 
-      {/* The Magic: CSS Grid applies on md: viewports (Bento). 
-        Flex column applies on mobile (Accordion).
-      */}
       <div className="flex flex-col md:grid md:grid-cols-3 gap-4 md:gap-6">
         {coreFeatures.map((feature, index) => {
           const isActive = activeIndex === index;
@@ -48,19 +44,17 @@ export default function Features() {
           return (
             <div 
               key={feature.id}
-              // Hover updates state on Desktop, Click updates on Mobile
               onMouseEnter={() => window.innerWidth >= 768 && setActiveIndex(index)}
               onClick={() => window.innerWidth < 768 && setActiveIndex(index)}
               className={`
                 relative overflow-hidden rounded-2xl border transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] cursor-pointer
+                backdrop-blur-md
                 ${feature.colSpan}
-                ${isActive ? 'bg-[#0d3b46] border-forsythia/50 shadow-[0_0_20px_rgba(255,200,1,0.05)]' : 'bg-nocturnal/40 border-arctic/10 hover:border-arctic/30'}
+                ${isActive ? 'bg-nocturnal/30 border-forsythia/50 shadow-[0_0_20px_rgba(255,200,1,0.1)]' : 'bg-nocturnal/10 border-arctic/10 hover:border-arctic/30'}
               `}
             >
-              {/* Native WAAPI / CSS Accordion Logic for Mobile */}
               <div className="p-6 md:p-8 flex flex-col h-full">
                 
-                {/* Header Section (Always visible) */}
                 <div className="flex items-center justify-between mb-2 md:mb-6">
                   <div className="flex items-center gap-4">
                     <span className={`text-2xl transition-transform duration-500 ${isActive ? 'scale-110' : 'scale-100 opacity-50'}`}>
@@ -71,16 +65,11 @@ export default function Features() {
                     </h3>
                   </div>
                   
-                  {/* Mobile Accordion Indicator */}
                   <span className={`md:hidden text-arctic/50 font-mono transition-transform duration-500 ${isActive ? 'rotate-180' : 'rotate-0'}`}>
                     ▼
                   </span>
                 </div>
 
-                {/* Body Section:
-                  On Mobile: Expands/Collapses via max-height CSS
-                  On Desktop: Always visible, but opacity shifts based on active status
-                */}
                 <div 
                   className={`
                     transition-all duration-500 ease-in-out origin-top
@@ -92,7 +81,6 @@ export default function Features() {
                     {feature.description}
                   </p>
                   
-                  {/* Decorative Desktop Bento Corner */}
                   <div className={`hidden md:block absolute bottom-0 right-0 p-6 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
                     <span className="font-mono text-xs text-forsythia/40 tracking-widest uppercase">sys_node_{index}.active</span>
                   </div>
